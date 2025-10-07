@@ -16,7 +16,10 @@ export default function HomePage() {
 
   useEffect(() => {
     const savedUser = sessionStorage.getItem("user-test");
-    if (savedUser) router.push("/fixtures");
+    //  if (savedUser) router.push("/fixtures");
+    if (savedUser) {
+      setUsername(JSON.parse(savedUser).username);
+    }
   }, [router]);
 
   const toggleLeague = (leagueId) => {

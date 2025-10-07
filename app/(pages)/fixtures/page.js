@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import FixtureCard from "@/components/fixtureCard";
 import { fixtures } from "@/lib/fixtures";
 import { toast } from "sonner";
+import Link from "next/link";
 
 export default function FixturesPage() {
   const router = useRouter();
@@ -19,7 +20,6 @@ export default function FixturesPage() {
   }, [router]);
 
   if (!user) return null;
-
 
   async function handlePredict(fixture) {
     setLoadingFor(fixture.id);
@@ -51,9 +51,18 @@ export default function FixturesPage() {
   return (
     <div className="min-h-screen bg-gray-50 px-4 py-20 text-gray-800">
       <div className="max-w-3xl mx-auto">
-        <h1 className="text-2xl font-bold mb-4">
-          Hi {user.username}
-        </h1>
+        <div className="flex items-center justify-between mb-4 flex-wrap gap-4">
+          <h1 className="text-2xl font-bold">Hi {user.username}</h1>
+          <div className="ml-auto">
+            <Link
+              href="/"
+              className="bg-gray-100 px-4 py-1 rounded-sm hover:bg-gray-200"
+            >
+              Select Leagues
+            </Link>
+          </div>
+        </div>
+
         <p className="text-base py-4">Fixtures for selected league</p>
         <div className="grid gap-4">
           {fixtures
