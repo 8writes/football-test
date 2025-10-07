@@ -30,9 +30,9 @@ export default function HomePage() {
   };
 
   const handleContinue = () => {
-    if (!username.trim()) return toast.error("Enter a username");
+    if (!username.trim()) return toast.info("Enter a username");
     if (selectedLeagues.length === 0)
-      return toast.error("Select at least one league");
+      return toast.info("Select at least one league");
 
     sessionStorage.setItem(
       "user-test",
@@ -43,9 +43,9 @@ export default function HomePage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 text-gray-800">
-      <div className="bg-white shadow-md rounded-2xl p-8 w-full max-w-md">
-        <h1 className="text-2xl font-bold text-center mb-6">
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gray-100 text-gray-800 px-4">
+      <div className="bg-white shadow-md rounded-2xl px-5 py-8 w-full max-w-md">
+        <h1 className="text-xl md:text-2xl font-bold text-center mb-6">
           Football Predictions App
         </h1>
 

@@ -49,11 +49,12 @@ export default function FixturesPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6 text-gray-800">
+    <div className="min-h-screen bg-gray-50 px-4 py-20 text-gray-800">
       <div className="max-w-3xl mx-auto">
         <h1 className="text-2xl font-bold mb-4">
-          Hi {user.username}, here are your fixtures
+          Hi {user.username}
         </h1>
+        <p className="text-base py-4">Fixtures for selected league</p>
         <div className="grid gap-4">
           {fixtures
             .filter((f) => user.leagues.includes(f.leagueId))
